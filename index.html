@@ -1,1 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniNotas | Biblioteca estudiantil</title>
+<style>
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --ink: #17243b;
+  --muted: #66758b;
+  --blue: #3159d9;
+  --lightblue: #e9efff;
+  --border: #e3e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--blue);
+}
+.logo span { color: var(--ink); }
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 16px;
+  font-weight: 600;
+}
+.hero {
+  padding: 55px 5% 40px;
+  background: linear-gradient(135deg, #172c52, #3159d9);
+  color: white;
+}
+.hero h1 {
+  font-size: clamp(32px, 7vw, 52px);
+  line-height: 1.1;
+  margin: 0 0 15px;
+}
+.hero p {
+  color: #dce6ff;
+  font-size: 17px;
+  max-width: 600px;
+}
+.search {
+  display: flex;
+  gap: 10px;
+  max-width: 600px;
+  margin-top: 25px;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 16px;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 18px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.primary {
+  background: var(--blue);
+  color: white;
+}
+.hero .primary {
+  background: white;
+  color: var(--blue);
+}
+main { padding: 30px 5%; }
+.section-title {
+  font-size: 25px;
+  margin: 0 0 18px;
+}
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin-bottom: 35px;
+}
+.category {
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 20px;
+  border-radius: 16px;
+  text-align: left;
+  color: var(--ink);
+}
+.category:hover, .category.active {
+  border-color: var(--blue);
+  background: var(--lightblue);
+}
+.category .emoji { font-size: 28px; }
+.category h3 { margin: 10px 0 5px; }
+.category p { margin: 0; color: var(--muted); font-size: 13px; }
+.documents {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.doc {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+.doc .file-icon { font-size: 32px; }
+.doc h3 { margin: 12px 0 8px; }
+.doc p { color: var(--muted); font-size: 14px; }
+.tag {
+  display: inline-block;
+  background: var(--lightblue);
+  color: var(--blue);
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.empty {
+  color: var(--muted);
+  padding: 20px 0;
+}
+.upload-panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  margin-top: 40px;
+}
+.upload-panel p { color: var(--muted); }
+.upload-panel input, .upload-panel select {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+}
+footer {
+  margin-top: 40px;
+  background: #172c52;
+  color: white;
+  padding: 30px 5%;
+  text-align: center;
+}
+footer p { color: #c8d6f3; }
+@media(max-width:600px) {
+  header { padding: 14px 5%; }
+  nav { width: 100%; }
+  nav a { margin: 0 12px 0 0; }
+  .hero { padding-top: 38px; }
+  .search { flex-direction: column; }
+  .search button { width: 100%; }
+}
+</style>
+</head>
+<body>
 
+<header>
+  <div class="logo">📚 Uni<span>Notas</span></div>
+  <nav>
+    <a href="#materias">Materias</a>
+    <a href="#apuntes">Apuntes</a>
+    <a href="#compartir">Compartir</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>El conocimiento<br>se comparte.</h1>
+  <p>Encuentra apuntes, guías y recursos universitarios.
+  Aprende, comparte y ayuda a otros estudiantes.</p>
+
+  <div class="search">
+    <input id="search" placeholder="Buscar apuntes o materias..." />
+    <button class="primary" onclick="searchDocs()">Buscar</button>
+  </div>
+</section>
+
+<main>
+  <section id="materias">
+    <h2 class="section-title">Explora por materias</h2>
+    <div class="categories">
+      <button class="category active" onclick="filterDocs('Todas',this)">
+        <div class="emoji">📚</div>
+        <h3>Todas</h3>
+        <p>Ver todo el material</p>
+      </button>
+      <button class="category" onclick="filterDocs('Matemáticas',this)">
+        <div class="emoji">📐</div>
+        <h3>Matemáticas</h3>
+        <p>Fórmulas y ejercicios</p>
+      </button>
+      <button class="category" onclick="filterDocs('Informática',this)">
+        <div class="emoji">💻</div>
+        <h3>Informática</h3>
+        <p>Código y teoría</p>
+      </button>
+      <button class="category" onclick="filterDocs('Ciencias',this)">
+        <div class="emoji">🧪</div>
+        <h3>Ciencias</h3>
+        <p>Guías y laboratorios</p>
+      </button>
+      <button class="category" onclick="filterDocs('Otros',this)">
+        <div class="emoji">📝</div>
+        <h3>Otros</h3>
+        <p>Más asignaturas</p>
+      </button>
+    </div>
+  </section>
+
+  <section id="apuntes">
+    <h2 class="section-title">Material de estudio</h2>
+    <div id="documents" class="documents">
+      <article class="doc">
+        <div class="file-icon">📄</div>
+        <span class="tag">Ejemplo</span>
+        <h3>Apuntes de muestra</h3>
+        <p>Esta biblioteca está comenzando. ¡Comparte el primer documento!</p>
+      </article>
+    </div>
+    <p id="empty" class="empty" style="display:none">
+      No encontramos documentos con esa búsqueda.
+    </p>
+  </section>
+
+  <section id="compartir" class="upload-panel">
+    <h2 class="section-title">📤 Comparte tus apuntes</h2>
+    <p>¿Tienes apuntes que puedan ayudar a otros?
+    Puedes probar a seleccionar un archivo.</p>
+
+    <input id="file" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.jpg,.png" />
+
+    <select id="subject">
+      <option value="Matemáticas">Matemáticas</option>
+      <option value="Informática">Informática</option>
+      <option value="Ciencias">Ciencias</option>
+      <option value="Otros">Otros</option>
+    </select>
+
+    <button class="primary" onclick="addDocument()">Añadir a la vista</button>
+    <p><small>Esta versión de prueba solo muestra el archivo en tu navegador.
+    Aún no lo comparte en Internet.</small></p>
+  </section>
+</main>
+
+<footer>
+  <div class="logo" style="color:white">📚 UniNotas</div>
+  <p>Compartimos conocimiento, construimos oportunidades.</p>
+  <small>Un proyecto estudiantil colaborativo.</small>
+</footer>
+
+<script>
+let selectedCategory = "Todas";
+
+function filterDocs(category, button) {
+  selectedCategory = category;
+  document.querySelectorAll(".category").forEach(b => b.classList.remove("active"));
+  if(button) button.classList.add("active");
+  searchDocs();
+}
+
+function searchDocs() {
+  const term = document.getElementById("search").value.toLowerCase();
+  const docs = document.querySelectorAll(".doc");
+  let visible = 0;
+
+  docs.forEach(doc => {
+    const text = doc.innerText.toLowerCase();
+    const category = doc.dataset.category || "";
+    const matchTerm = text.includes(term);
+    const matchCategory = selectedCategory === "Todas" || category === selectedCategory;
+
+    doc.style.display = matchTerm && matchCategory ? "" : "none";
+    if(doc.style.display !== "none") visible++;
+  });
+
+  document.getElementById("empty").style.display = visible ? "none" : "block";
+}
+
+function addDocument() {
+  const fileInput = document.getElementById("file");
+  const subject = document.getElementById("subject").value;
+
+  if(!fileInput.files.length) {
+    alert("Primero selecciona un archivo.");
+    return;
+  }
+
+  const file = fileInput.files[0];
+  const card = document.createElement("article");
+  card.className = "doc";
+  card.dataset.category = subject;
+
+  card.innerHTML = `
+    <div class="file-icon">📄</div>
+    <span class="tag">${subject}</span>
+    <h3></h3>
+    <p>Archivo seleccionado en este dispositivo.</p>
+  `;
+  card.querySelector("h3").textContent = file.name;
+
+  document.getElementById("documents").appendChild(card);
+  fileInput.value = "";
+  searchDocs();
+  alert("¡Archivo añadido a la vista de prueba!");
+}
+</script>
+</body>
+</html>
