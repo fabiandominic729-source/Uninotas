@@ -3,107 +3,119 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UniNotas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniNotas | Mi espacio</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f1f5fb;color:#172b4d}
-header{background:#1456c0;color:white;padding:23px;text-align:center}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5fb;color:#1e293b}
+header{background:#1556c0;color:white;padding:22px;text-align:center}
 header h1{margin:0;font-size:30px}
-.container{max-width:850px;width:92%;margin:25px auto}
-.card{background:white;padding:22px;border-radius:15px;margin-bottom:20px;box-shadow:0 4px 18px #00000010}
-h2{color:#1456c0}
-input,textarea,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd6e5;border-radius:8px;font-size:16px}
-textarea{min-height:85px;resize:vertical}
-button{background:#1456c0;color:white;border:0;padding:13px 18px;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
-button:hover{background:#0c4198}
-.secondary{background:#e8f0ff;color:#1456c0}
-.hidden{display:none}
+header p{margin:8px 0 0}
+.container{max-width:900px;width:94%;margin:25px auto}
+.card{background:white;padding:22px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 18px #00000010}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd6e5;border-radius:9px;font-size:16px}
+button{padding:13px 18px;border:0;border-radius:9px;background:#1556c0;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button:hover{background:#0d4195}
+.secondary{background:#e8f0ff;color:#1556c0}
+.hidden{display:none!important}
 .message{font-size:14px;overflow-wrap:anywhere}
-.note{background:white;padding:18px;border-radius:12px;margin:13px 0;box-shadow:0 3px 12px #0000000c}
-.note h3{color:#1456c0;margin-top:0}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .topline button{margin:0}
-a{color:#1456c0;font-weight:bold}
+h2{color:#1556c0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.tile{background:#f8fbff;border:1px solid #e0e9f7;border-radius:15px;padding:20px;cursor:pointer;text-align:left}
+.tile:hover{background:#eaf2ff}
+.tile h3{margin:0 0 10px;color:#1556c0}
+.tile p{margin:0;color:#64748b}
+.section{margin-top:20px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 
 <header>
 <h1>📚 UniNotas</h1>
-<p>Comparte conocimientos, aprende y crece.</p>
+<p>Mi espacio personal</p>
 </header>
 
 <div class="container" id="authArea">
 <div class="card">
-<h2 id="formTitle">Bienvenido a UniNotas</h2>
-<p>Tu espacio para compartir apuntes.</p>
+<h2 id="formTitle">Bienvenido</h2>
+<p>Ingresa a tu espacio personal.</p>
 <input id="email" type="email" placeholder="Correo electrónico">
 <input id="password" type="password" placeholder="Contraseña">
 <button id="mainButton" onclick="login()">Iniciar sesión</button>
 <button class="secondary" id="switchButton" onclick="switchForm()">Crear una cuenta</button>
-<p class="message" id="message"></p>
+<p id="message" class="message"></p>
 </div>
 </div>
 
 <div class="container hidden" id="appArea">
+
 <div class="card topline">
 <div>
-<h2>¡Bienvenido a UniNotas!</h2>
+<h2>Mi panel</h2>
 <p id="userEmail"></p>
 </div>
 <button onclick="logout()">Cerrar sesión</button>
 </div>
 
 <div class="card">
-<h2>📝 Compartir apuntes</h2>
-<p>Completa los datos y pega el enlace de tu documento de Google Drive.</p>
+<h2>¿Qué quieres organizar?</h2>
+<div class="grid">
 
-<input id="title" placeholder="Título del apunte">
-<select id="subject">
-<option value="">Selecciona una materia</option>
-<option>Matemáticas</option>
-<option>Historia</option>
-<option>Biología</option>
-<option>Química</option>
-<option>Física</option>
-<option>Lengua</option>
-<option>Otros</option>
-</select>
-<textarea id="description" placeholder="Descripción del apunte (opcional)"></textarea>
-<input id="driveLink" type="url" placeholder="Pega aquí el enlace de Google Drive">
+<button class="tile" onclick="openSection('apuntes')">
+<h3>📚 Mis apuntes</h3>
+<p>Organiza tus notas</p>
+</button>
 
-<button id="publishButton" onclick="publishNote()">Publicar apunte</button>
-<p class="message" id="publishMessage"></p>
+<button class="tile" onclick="openSection('fotos')">
+<h3>🖼️ Mis fotos</h3>
+<p>Guarda tus imágenes</p>
+</button>
+
+<button class="tile" onclick="openSection('archivos')">
+<h3>📁 Mis archivos</h3>
+<p>Organiza documentos</p>
+</button>
+
+<button class="tile" onclick="openSection('favoritos')">
+<h3>⭐ Favoritos</h3>
+<p>Accede a lo importante</p>
+</button>
+
+</div>
 </div>
 
-<div class="card">
-<h2>📖 Apuntes compartidos</h2>
-<button class="secondary" onclick="loadNotes()">Actualizar apuntes</button>
-<div id="notes">Cargando apuntes...</div>
+<div class="card section hidden" id="sectionArea">
+<button class="secondary" onclick="backHome()">← Volver al panel</button>
+<h2 id="sectionTitle"></h2>
+<p id="sectionDescription"></p>
+<div id="sectionContent"></div>
 </div>
+
 </div>
 
 <script>
-const SUPABASE_URL = "https://rdipgjdecnmjwqlcerrb.supabase.co";
-const SUPABASE_KEY = "sb_publishable_lw6srk0dRxkaFAhKJZBkwA_IM9_HGAU";
+const SUPABASE_URL="https://rdipgjdecnmjwqlcerrb.supabase.co";
+const SUPABASE_KEY="sb_publishable_lw6srk0dRxkaFAhKJZBkwA_IM9_HGAU";
 
-const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let isRegister = false;
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let isRegister=false;
 
-function showMessage(id,text,error=false){
-const el=document.getElementById(id);
+function showMessage(text,error=false){
+const el=document.getElementById("message");
 el.textContent=text;
 el.style.color=error?"#c62828":"#16803c";
 }
 
 function switchForm(){
 isRegister=!isRegister;
-document.getElementById("formTitle").textContent=isRegister?"Crear cuenta":"Bienvenido a UniNotas";
+document.getElementById("formTitle").textContent=isRegister?"Crear cuenta":"Bienvenido";
 document.getElementById("mainButton").textContent=isRegister?"Registrarme":"Iniciar sesión";
 document.getElementById("switchButton").textContent=isRegister?"Ya tengo una cuenta":"Crear una cuenta";
-showMessage("message","");
+showMessage("");
 }
 
 async function login(){
@@ -112,34 +124,28 @@ const password=document.getElementById("password").value;
 const button=document.getElementById("mainButton");
 
 if(!email||!password){
-showMessage("message","Escribe tu correo y contraseña.",true);
+showMessage("Escribe tu correo y contraseña.",true);
 return;
 }
 
 button.disabled=true;
-let result;
 
-try{
+let result;
 if(isRegister){
 result=await client.auth.signUp({email,password});
 }else{
 result=await client.auth.signInWithPassword({email,password});
 }
-}catch(e){
-showMessage("message","No se pudo conectar. Inténtalo de nuevo.",true);
-button.disabled=false;
-return;
-}
 
 button.disabled=false;
 
 if(result.error){
-showMessage("message",result.error.message,true);
+showMessage(result.error.message,true);
 return;
 }
 
 if(isRegister&&!result.data.session){
-showMessage("message","Cuenta creada. Revisa tu correo y confirma el registro.");
+showMessage("Cuenta creada. Confirma tu correo electrónico.");
 return;
 }
 
@@ -154,125 +160,50 @@ await checkSession();
 async function checkSession(){
 const {data}=await client.auth.getSession();
 const session=data.session;
+
 document.getElementById("authArea").classList.toggle("hidden",!!session);
 document.getElementById("appArea").classList.toggle("hidden",!session);
 
 if(session){
-document.getElementById("userEmail").textContent="Sesión iniciada: "+session.user.email;
-loadNotes();
+document.getElementById("userEmail").textContent=session.user.email;
+backHome();
 }
 }
 
-async function publishNote(){
-const title=document.getElementById("title").value.trim();
-const subject=document.getElementById("subject").value;
-const description=document.getElementById("description").value.trim();
-const link=document.getElementById("driveLink").value.trim();
-const button=document.getElementById("publishButton");
+function openSection(name){
+const area=document.getElementById("sectionArea");
+const title=document.getElementById("sectionTitle");
+const desc=document.getElementById("sectionDescription");
+const content=document.getElementById("sectionContent");
 
-if(!title||!subject||!link){
-showMessage("publishMessage","Completa el título, la materia y el enlace.",true);
-return;
+area.classList.remove("hidden");
+content.replaceChildren();
+
+if(name==="apuntes"){
+title.textContent="📚 Mis apuntes";
+desc.textContent="Aquí organizaremos tus apuntes personales.";
+}else if(name==="fotos"){
+title.textContent="🖼️ Mis fotos";
+desc.textContent="Aquí podrás guardar y organizar tus fotos.";
+}else if(name==="archivos"){
+title.textContent="📁 Mis archivos";
+desc.textContent="Aquí reuniremos tus documentos y archivos.";
+}else if(name==="favoritos"){
+title.textContent="⭐ Favoritos";
+desc.textContent="Aquí podrás guardar tus elementos favoritos.";
 }
 
-let parsed;
-try{
-parsed=new URL(link);
-}catch(e){
-showMessage("publishMessage","Escribe un enlace válido de Google Drive.",true);
-return;
+const info=document.createElement("div");
+info.className="card";
+info.textContent="Esta sección está preparada. Próximamente podremos agregar y guardar contenido aquí.";
+content.appendChild(info);
+
+area.scrollIntoView({behavior:"smooth"});
 }
 
-if(parsed.protocol!=="https:"||!["drive.google.com","docs.google.com"].includes(parsed.hostname)){
-showMessage("publishMessage","Pega un enlace seguro de Google Drive.",true);
-return;
-}
-
-button.disabled=true;
-button.textContent="Publicando...";
-
-const {data:sessionData}=await client.auth.getSession();
-if(!sessionData.session){
-showMessage("publishMessage","Tu sesión terminó. Inicia sesión otra vez.",true);
-button.disabled=false;
-button.textContent="Publicar apunte";
-return;
-}
-
-const {error}=await client.from("apuntes").insert({
-titulo:title,
-materia:subject,
-descripcion:description||null,
-nombre_archivo:"Documento de Google Drive",
-ruta_archivo:link
-});
-
-button.disabled=false;
-button.textContent="Publicar apunte";
-
-if(error){
-showMessage("publishMessage","No se pudo publicar: "+error.message,true);
-return;
-}
-
-showMessage("publishMessage","¡Tu apunte fue publicado correctamente!");
-document.getElementById("title").value="";
-document.getElementById("subject").value="";
-document.getElementById("description").value="";
-document.getElementById("driveLink").value="";
-loadNotes();
-}
-
-async function loadNotes(){
-const area=document.getElementById("notes");
-area.textContent="Cargando apuntes...";
-
-const {data,error}=await client
-.from("apuntes")
-.select("id,titulo,materia,descripcion,nombre_archivo,ruta_archivo,created_at")
-.order("created_at",{ascending:false});
-
-if(error){
-area.textContent="No se pudieron cargar los apuntes. Revisa las políticas de seguridad de Supabase.";
-return;
-}
-
-area.replaceChildren();
-
-if(!data||data.length===0){
-area.textContent="Todavía no hay apuntes compartidos.";
-return;
-}
-
-data.forEach(note=>{
-const card=document.createElement("div");
-card.className="note";
-
-const title=document.createElement("h3");
-title.textContent=note.titulo||"Apunte sin título";
-
-const subject=document.createElement("p");
-subject.textContent="Materia: "+(note.materia||"Sin materia");
-
-const description=document.createElement("p");
-description.textContent=note.descripcion||"Sin descripción";
-
-card.append(title,subject,description);
-
-try{
-const url=new URL(note.ruta_archivo);
-if(url.protocol==="https:"&&["drive.google.com","docs.google.com"].includes(url.hostname)){
-const link=document.createElement("a");
-link.href=url.href;
-link.target="_blank";
-link.rel="noopener noreferrer";
-link.textContent="📄 Abrir apunte";
-card.appendChild(link);
-}
-}catch(e){}
-
-area.appendChild(card);
-});
+function backHome(){
+document.getElementById("sectionArea").classList.add("hidden");
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
 client.auth.onAuthStateChange(()=>{
