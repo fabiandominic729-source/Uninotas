@@ -233,3 +233,31 @@ check();
 </script>
 </body>
 </html>
+async function login(){
+const correo=document.getElementById("email").value.trim();
+const clave=document.getElementById("password").value;
+const mensaje=document.getElementById("msg");
+const boton=document.querySelector("#loginArea button");
+
+mensaje.textContent="Iniciando sesión...";
+boton.disabled=true;
+
+try{
+const {data,error}=await db.auth.signInWithPassword({
+email:correo,
+password:clave
+});
+
+if(error){
+mensaje.textContent="Error: "+error.message;
+return;
+}
+
+await showHome();
+mensaje.textContent="";
+}catch(e){
+mensaje.textContent="Error de conexión: "+e.message;
+}finally{
+boton.disabled=false;
+}
+}
