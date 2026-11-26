@@ -1,295 +1,273 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UniNotas | Comunidad estudiantil</title>
-<style>
-:root {
-  --blue: #2563eb;
-  --dark: #172554;
-  --bg: #f1f5f9;
-  --white: #ffffff;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: #1e293b;
-}
-header {
-  background: linear-gradient(135deg,#1d4ed8,#60a5fa);
-  color: white;
-  padding: 30px 20px;
-}
-.header-content {
-  max-width: 900px;
-  margin: auto;
-}
-.logo {
-  font-size: 28px;
-  font-weight: bold;
-}
-header p {
-  margin-bottom: 0;
-  opacity: .95;
-}
-main {
-  max-width: 900px;
-  margin: auto;
-  padding: 22px 16px;
-}
-.search {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #cbd5e1;
-  border-radius: 12px;
-  font-size: 16px;
-  margin-bottom: 18px;
-}
-h2 {
-  margin-top: 25px;
-}
-.categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.category {
-  background: white;
-  border: 1px solid #dbeafe;
-  padding: 12px 15px;
-  border-radius: 12px;
-  cursor: pointer;
-  color: #1d4ed8;
-  font-weight: bold;
-}
-.category.active {
-  background: #2563eb;
-  color: white;
-}
-.upload {
-  margin-top: 25px;
-  background: white;
-  padding: 20px;
-  border-radius: 16px;
-  box-shadow: 0 3px 12px #00000008;
-}
-.upload input, .upload select {
-  width: 100%;
-  margin: 10px 0;
-  padding: 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  font-size: 16px;
-}
-.btn {
-  border: none;
-  background: var(--blue);
-  color: white;
-  padding: 13px 18px;
-  border-radius: 10px;
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
-}
-.btn:hover {
-  background: #1e40af;
-}
-.docs {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 15px;
-  margin-top: 20px;
-}
-.doc {
-  background: white;
-  border-radius: 15px;
-  padding: 18px;
-  border: 1px solid #e2e8f0;
-  overflow-wrap: anywhere;
-}
-.doc h3 {
-  margin: 10px 0;
-}
-.tag {
-  color: #2563eb;
-  background: #eff6ff;
-  padding: 5px 9px;
-  border-radius: 20px;
-  font-size: 13px;
-}
-.doc a {
-  display: inline-block;
-  margin-top: 12px;
-  text-decoration: none;
-  color: #2563eb;
-  font-weight: bold;
-}
-.empty {
-  color: #64748b;
-  text-align: center;
-  padding: 25px;
-}
-footer {
-  text-align: center;
-  color: #64748b;
-  padding: 30px 15px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniNotas | Tu espacio de estudio</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5fb;
+      color: #172b4d;
+    }
+    header {
+      background: #1456c0;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 30px; }
+    header p { margin-bottom: 0; }
+    .container {
+      width: 92%;
+      max-width: 440px;
+      margin: 45px auto;
+    }
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 18px;
+      box-shadow: 0 5px 25px #00000012;
+    }
+    h2 { text-align: center; color: #1456c0; }
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 9px 0;
+      border: 1px solid #ccd6e5;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 9px;
+      background: #1456c0;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #0c4198; }
+    .secondary {
+      background: #e8f0ff;
+      color: #1456c0;
+    }
+    .secondary:hover { background: #d7e5ff; }
+    .hidden { display: none; }
+    .message {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    .link {
+      color: #1456c0;
+      text-align: center;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+    .welcome {
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .note {
+      background: white;
+      padding: 17px;
+      border-radius: 12px;
+      margin: 12px 0;
+      box-shadow: 0 3px 12px #0000000c;
+    }
+    .note h3 { margin-top: 0; color: #1456c0; }
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topline button { width: auto; padding: 10px 16px; }
+  </style>
 </head>
 <body>
 
 <header>
-  <div class="header-content">
-    <div class="logo">📚 UniNotas</div>
-    <p>Comparte, aprende y encuentra tus apuntes universitarios.</p>
-  </div>
+  <h1>📚 UniNotas</h1>
+  <p>Comparte conocimientos, aprende y crece.</p>
 </header>
 
-<main>
-  <h2>Biblioteca estudiantil</h2>
-  <p>Encuentra recursos y materiales para tus estudios.</p>
+<div class="container" id="authArea">
+  <div class="card">
+    <h2 id="formTitle">Bienvenido a UniNotas</h2>
+    <p style="text-align:center">Tu espacio para compartir apuntes.</p>
 
-  <input id="search" class="search"
-    placeholder="🔎 Buscar apuntes o materias..."
-    oninput="searchDocs()">
+    <input id="email" type="email" placeholder="Correo electrónico">
+    <input id="password" type="password" placeholder="Contraseña">
 
-  <h2>Materias</h2>
-  <div class="categories">
-    <button class="category active" onclick="filterCategory('Todas',this)">Todas</button>
-    <button class="category" onclick="filterCategory('Matemáticas',this)">📐 Matemáticas</button>
-    <button class="category" onclick="filterCategory('Historia',this)">📜 Historia</button>
-    <button class="category" onclick="filterCategory('Biología',this)">🧬 Biología</button>
-    <button class="category" onclick="filterCategory('Química',this)">⚗️ Química</button>
-    <button class="category" onclick="filterCategory('Otros',this)">📁 Otros</button>
+    <button id="mainButton" onclick="login()">Iniciar sesión</button>
+    <button class="secondary" id="switchButton" onclick="switchForm()">
+      Crear una cuenta
+    </button>
+
+    <p class="message" id="message"></p>
+  </div>
+</div>
+
+<div class="welcome hidden" id="appArea">
+  <div class="topline">
+    <div>
+      <h2>¡Bienvenido a UniNotas!</h2>
+      <p id="userEmail"></p>
+    </div>
+    <button onclick="logout()">Cerrar sesión</button>
   </div>
 
-  <section class="upload">
-    <h2>📤 Compartir un documento</h2>
-    <p>Selecciona un archivo y su materia.</p>
-
-    <input type="text" id="subject"
-      placeholder="Nombre del documento o tema">
-
-    <select id="category">
-      <option value="Matemáticas">Matemáticas</option>
-      <option value="Historia">Historia</option>
-      <option value="Biología">Biología</option>
-      <option value="Química">Química</option>
-      <option value="Otros">Otros</option>
-    </select>
-
-    <input type="file" id="fileInput"
-      accept=".pdf,.doc,.docx,.ppt,.pptx">
-
-    <button class="btn" onclick="addDocument()">
-      Agregar documento
-    </button>
-  </section>
-
-  <h2>📚 Documentos</h2>
-  <div id="documents" class="docs"></div>
-  <p id="empty" class="empty">
-    Todavía no hay documentos agregados.
-  </p>
-</main>
-
-<footer>
-  <p>UniNotas © 2026</p>
-  <p>Una comunidad para compartir conocimiento.</p>
-</footer>
+  <h2>📖 Apuntes compartidos</h2>
+  <p>Aquí podrás consultar los materiales de estudio.</p>
+  <div id="notes">
+    <p>Cargando apuntes...</p>
+  </div>
+</div>
 
 <script>
-let currentCategory = "Todas";
-let docs = [];
+  const SUPABASE_URL = "https://rdipgjdecnmjwqlcerrb.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_lw6srk0dRxkaFAhKJZBkwA_IM9_HGAU";
 
-function addDocument() {
-  const fileInput = document.getElementById("fileInput");
-  const subjectInput = document.getElementById("subject");
-  const category = document.getElementById("category").value;
+  const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 
-  if (!fileInput.files.length) {
-    alert("Primero selecciona un archivo.");
-    return;
+  let isRegister = false;
+
+  function showMessage(text, error = false) {
+    const box = document.getElementById("message");
+    box.textContent = text;
+    box.style.color = error ? "#c62828" : "#16803c";
   }
 
-  const file = fileInput.files[0];
-  const subject = subjectInput.value.trim() || file.name;
+  function switchForm() {
+    isRegister = !isRegister;
+    document.getElementById("formTitle").textContent =
+      isRegister ? "Crear cuenta" : "Bienvenido a UniNotas";
+    document.getElementById("mainButton").textContent =
+      isRegister ? "Registrarme" : "Iniciar sesión";
+    document.getElementById("switchButton").textContent =
+      isRegister ? "Ya tengo una cuenta" : "Crear una cuenta";
+    showMessage("");
+  }
 
-  const card = document.createElement("div");
-  card.className = "doc";
-  card.dataset.category = category;
-  card.dataset.name = subject.toLowerCase();
-  card.dataset.file = file.name.toLowerCase();
+  async function login() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const button = document.getElementById("mainButton");
 
-  const icon = document.createElement("div");
-  icon.textContent = "📄";
-  icon.style.fontSize = "30px";
-
-  const tag = document.createElement("span");
-  tag.className = "tag";
-  tag.textContent = category;
-
-  const title = document.createElement("h3");
-  title.textContent = subject;
-
-  const filename = document.createElement("p");
-  filename.textContent = file.name;
-
-  const link = document.createElement("a");
-  link.textContent = "Abrir documento";
-  link.href = URL.createObjectURL(file);
-  link.target = "_blank";
-  link.rel = "noopener";
-
-  card.append(icon, tag, title, filename, link);
-  document.getElementById("documents").prepend(card);
-
-  fileInput.value = "";
-  subjectInput.value = "";
-  searchDocs();
-}
-
-function filterCategory(category, button) {
-  currentCategory = category;
-
-  document.querySelectorAll(".category").forEach(b => {
-    b.classList.remove("active");
-  });
-
-  button.classList.add("active");
-  searchDocs();
-}
-
-function searchDocs() {
-  const query = document.getElementById("search").value.toLowerCase();
-  const cards = document.querySelectorAll(".doc");
-  let visible = 0;
-
-  cards.forEach(card => {
-    const matchesCategory =
-      currentCategory === "Todas" ||
-      card.dataset.category === currentCategory;
-
-    const matchesSearch =
-      card.dataset.name.includes(query) ||
-      card.dataset.file.includes(query) ||
-      card.dataset.category.toLowerCase().includes(query);
-
-    if (matchesCategory && matchesSearch) {
-      card.style.display = "";
-      visible++;
-    } else {
-      card.style.display = "none";
+    if (!email || !password) {
+      showMessage("Escribe tu correo y contraseña.", true);
+      return;
     }
+
+    button.disabled = true;
+    button.textContent = "Procesando...";
+
+    let result;
+
+    if (isRegister) {
+      result = await client.auth.signUp({ email, password });
+    } else {
+      result = await client.auth.signInWithPassword({ email, password });
+    }
+
+    button.disabled = false;
+    button.textContent = isRegister ? "Registrarme" : "Iniciar sesión";
+
+    if (result.error) {
+      showMessage(result.error.message, true);
+      return;
+    }
+
+    if (isRegister && !result.data.session) {
+      showMessage("Cuenta creada. Revisa tu correo para confirmar el registro.");
+      return;
+    }
+
+    showMessage("¡Acceso correcto!");
+    await checkSession();
+  }
+
+  async function logout() {
+    await client.auth.signOut();
+    await checkSession();
+  }
+
+  async function checkSession() {
+    const { data } = await client.auth.getSession();
+    const session = data.session;
+
+    document.getElementById("authArea").classList.toggle("hidden", !!session);
+    document.getElementById("appArea").classList.toggle("hidden", !session);
+
+    if (session) {
+      document.getElementById("userEmail").textContent =
+        "Sesión iniciada: " + session.user.email;
+      loadNotes();
+    }
+  }
+
+  async function loadNotes() {
+    const area = document.getElementById("notes");
+    area.textContent = "Cargando apuntes...";
+
+    const { data, error } = await client
+      .from("apuntes")
+      .select("id, titulo, materia, descripcion, nombre_archivo, ruta_archivo, created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      area.textContent = "No se pudieron cargar los apuntes. Revisa las políticas de seguridad de Supabase.";
+      return;
+    }
+
+    area.replaceChildren();
+
+    if (!data || data.length === 0) {
+      area.textContent = "Todavía no hay apuntes compartidos.";
+      return;
+    }
+
+    data.forEach(note => {
+      const card = document.createElement("div");
+      card.className = "note";
+
+      const title = document.createElement("h3");
+      title.textContent = note.titulo || "Apunte sin título";
+
+      const subject = document.createElement("p");
+      subject.textContent = "Materia: " + (note.materia || "Sin materia");
+
+      const description = document.createElement("p");
+      description.textContent = note.descripcion || "";
+
+      card.append(title, subject, description);
+      area.appendChild(card);
+    });
+  }
+
+  client.auth.onAuthStateChange(() => {
+    checkSession();
   });
 
-  document.getElementById("empty").style.display =
-    visible === 0 ? "block" : "none";
-}
+  checkSession();
 </script>
 
 </body>
 </html>
+
+
